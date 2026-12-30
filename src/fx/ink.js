@@ -56,7 +56,14 @@ function setup() {
   gl.enableVertexAttribArray(at);
   gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  return { canvas, gl, u: ink.u, items: new Set(), raf: 0, last: 0 };
+  const kit = { canvas, gl, u: ink.u, items: new Set(), raf: 0, last: 0, lost: false };
+  // If the driver takes the canvas away, show the ordinary pictures again.
+  canvas.addEventListener("webglcontextlost", () => {
+    kit.lost = true;
+    cancelAnimationFrame(kit.raf);
+    kit.items.forEach((it) => { delete it.frame.dataset.ink; });
+  });
+  return kit;
 }
 
 function frame(now) {
@@ -108,7 +115,7 @@ function frame(now) {
   shared.raf = busy || [...items].some((i) => i.near && !i.done) ? requestAnimationFrame(frame) : 0;
 }
 const wake = () => {
-  if (shared.raf) return;
+  if (shared.raf || shared.lost) return;
   shared.last = performance.now();
   shared.raf = requestAnimationFrame(frame);
 };
@@ -116,7 +123,7 @@ const wake = () => {
 /** Paints `img` into `out` with ink. Returns a clean-up function, or null without WebGL. */
 export function inkPicture(frameEl, img, out, { anchor = 0.5, seed = [0.1, 0.1] } = {}) {
   shared ??= setup();
-  if (!shared) return null;
+  if (!shared || shared.lost) return null;
   const { gl, items } = shared;
   const it = {
     frame: frameEl, img, out, anchor, seed, g: out.getContext("2d"), near: false, reveal: 0, colour: 0,
@@ -125,7 +132,7 @@ export function inkPicture(frameEl, img, out, { anchor = 0.5, seed = [0.1, 0.1] 
   items.add(it);
   let gone = false;
   img.decode().then(() => {
-    if (gone) return;
+    if (gone || shared.lost) return;
     it.texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, it.texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);

@@ -27,6 +27,7 @@ export default function Timeline() {
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     const s = { x: still.matches ? START : LAST, v: 0, target: START, response: 1.5, shown: START };
     let [raf, last, step, drag] = [0, 0, 1, null];
+    let settle; // waits for sideways scrolling to stop
 
     const draw = () => {
       el.style.setProperty("--x", `${-s.x * step}px`);
@@ -51,6 +52,7 @@ export default function Timeline() {
     };
     const run = () => { raf ||= requestAnimationFrame(tick); };
     const glide = (to, response = 0.45) => {
+      clearTimeout(settle);
       s.target = Math.round(clamp(to));
       s.response = response;
       if (still.matches) {
@@ -79,7 +81,7 @@ export default function Timeline() {
     };
     // Only a hand that moves counts: a mouse left resting here while the page scrolls does not.
     const stir = (e) => { if (e.movementX || e.movementY) rest = Math.max(rest, performance.now() + 1500); };
-    const hold = () => { cancelAnimationFrame(raf); raf = 0; };
+    const hold = () => { clearTimeout(settle); cancelAnimationFrame(raf); raf = 0; };
     api.current = { glide, busy, get target() { return s.target; } };
 
     const measure = () => {
@@ -126,7 +128,6 @@ export default function Timeline() {
       glide(to, 0.45 + Math.min(0.55, Math.abs(to - s.x) * 0.09));
     };
     // Sideways trackpad scrolling moves the strip; vertical scrolling is left to the page.
-    let settle;
     const wheel = (e) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
@@ -135,7 +136,6 @@ export default function Timeline() {
       s.x = clamp(s.x + e.deltaX / step);
       s.v = 0;
       draw();
-      clearTimeout(settle);
       settle = setTimeout(() => glide(s.x), 110);
     };
 
@@ -154,7 +154,6 @@ export default function Timeline() {
       quit();
       hold();
       el.removeEventListener("pointermove", stir);
-      clearTimeout(settle);
       size.disconnect();
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);

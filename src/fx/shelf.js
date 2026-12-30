@@ -35,7 +35,7 @@ const vertex = /* glsl */ `#version 300 es
     vSide = aSide;
     float band = uToBand * (1.0 - uToGrid);
     vLight = mix(1.0, 0.16 + 0.84 * smoothstep(-0.25, 0.85, cos(th)), band);
-    vFade = mix(1.0, smoothstep(3.0, 2.0, abs(th)), band);
+    vFade = mix(1.0, 1.0 - smoothstep(2.0, 3.0, abs(th)), band);
   }`;
 
 const fragment = /* glsl */ `#version 300 es
@@ -82,7 +82,7 @@ const span = (p, from, to) => clamp((p - from) / (to - from));
  * onFrame(p, view) moves the words. onHover(index, x, y) labels the lifted book.
  * Returns a clean-up function, or null without WebGL.
  */
-export function shelf({ section, pin, canvas, cards, onFrame, onHover }) {
+export function shelf({ section, pin, canvas, cards, onFrame, onHover, onLost }) {
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: true });
   if (!gl || calm()) return null;
   const { p: prog, u } = program(gl, vertex, fragment);
@@ -248,6 +248,7 @@ export function shelf({ section, pin, canvas, cards, onFrame, onHover }) {
   pin.addEventListener("pointermove", move);
   pin.addEventListener("pointerdown", move);
   pin.addEventListener("pointerleave", leave);
+  canvas.addEventListener("webglcontextlost", onLost); // the driver can take the canvas away at any time
   const quit = whileVisible(pin, draw);
   return {
     hovered: () => { hovered = pick(); return hovered; },
@@ -255,6 +256,7 @@ export function shelf({ section, pin, canvas, cards, onFrame, onHover }) {
       gone = true;
       quit();
       size.disconnect();
+      canvas.removeEventListener("webglcontextlost", onLost);
       pin.style.cursor = "";
       pin.removeEventListener("pointermove", move);
       pin.removeEventListener("pointerdown", move);

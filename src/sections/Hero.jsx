@@ -22,6 +22,7 @@ export default function Hero() {
   const label = useRef(null);
   const intro = useRef(null);
   const index = useRef(null);
+  const marker = useRef(null);
   const lines = useRef([]);
   const api = useRef(null);
 
@@ -29,7 +30,20 @@ export default function Hero() {
     const el = section.current;
     const words = [...el.querySelectorAll(".name .word")];
     const moved = [...words, ...lines.current, intro.current, index.current];
+    const [grid, stage] = [index.current, marker.current];
     el.dataset.motion = ""; // pins the section, so everything is measured in place
+    grid.removeAttribute("id"); // links to the projects now lead to where the grid has formed
+    stage.id = "work";
+    // Back to the still page: name, intro, grid.
+    const settle = () => {
+      api.current?.stop();
+      api.current = null;
+      delete el.dataset.motion;
+      stage.removeAttribute("id");
+      grid.id = "work";
+      moved.forEach((n) => n.removeAttribute("style"));
+      label.current?.removeAttribute("data-on");
+    };
     const cells = Object.fromEntries([...index.current.querySelectorAll("a")].map((a) => [a.hash, a.querySelector(".cell")]));
     const onFrame = (p, { w }) => {
       const out = span(p, 0.02, 0.2) ** 2;
@@ -52,19 +66,14 @@ export default function Hero() {
     };
     try {
       api.current = shelf({
-        section: el, pin: pin.current, canvas: canvas.current, onFrame, onHover,
+        section: el, pin: pin.current, canvas: canvas.current, onFrame, onHover, onLost: settle,
         cards: books.map((b) => ({ src: b.src, cell: b.project && cells[b.href], order: b.project && projects.indexOf(b.project), anchor: b.project ? 0 : 0.5 })),
       });
     } catch (error) {
       console.error(error);
     }
-    if (!api.current) delete el.dataset.motion; // the still page: name, intro, grid
-    return () => {
-      api.current?.stop();
-      api.current = null;
-      delete el.dataset.motion;
-      moved.forEach((n) => n.removeAttribute("style"));
-    };
+    if (!api.current) settle();
+    return settle;
   }, []);
 
   // Books are shortcuts; the same links sit in the grid and the menu for keyboards.
@@ -88,7 +97,7 @@ export default function Hero() {
           <span ref={(n) => { lines.current[0] = n; }}>I like the whole job, </span>
           <span ref={(n) => { lines.current[1] = n; }}>from first sketch to deployment</span>
         </p>
-        <div className="index" ref={index}>
+        <div className="index" id="work" ref={index}>
           <h2 id="work-title">Projects</h2>
           {projects.map((p) => (
             <a key={p.id} href={`#${p.id}`}>
@@ -101,7 +110,7 @@ export default function Hero() {
         <canvas className="shelf" ref={canvas} aria-hidden="true" />
         <span className="tag shelf-label" ref={label} aria-hidden="true" />
       </div>
-      <span className="marker" id="work" />
+      <span className="marker" ref={marker} />
     </section>
   );
 }

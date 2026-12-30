@@ -74,7 +74,7 @@ strong { font-weight: 600; }
 .hero-lines { margin-top: 7rem; font-size: min(6.3vw, 13svh); font-weight: 650; line-height: 1; letter-spacing: -0.05em; }
 .hero-lines span { display: block; }
 .hero-lines span + span { color: var(--dim); }
-.index { --shown: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 3svh, 2.25rem) clamp(0.75rem, 1.4vw, 1.4rem); width: 100%; max-width: 96rem; margin: 6rem auto 0; }
+.index { --shown: 1; scroll-margin-top: 6rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 3svh, 2.25rem) clamp(0.75rem, 1.4vw, 1.4rem); width: 100%; max-width: 96rem; margin: 6rem auto 0; }
 .index h2 { align-self: start; font-size: min(5.6vw, 5.5rem); line-height: 0.9; opacity: var(--shown); }
 .index a strong, .index-result { display: block; opacity: var(--shown); line-height: 1.35; }
 .index a strong { margin-top: 0.7rem; letter-spacing: -0.015em; }
