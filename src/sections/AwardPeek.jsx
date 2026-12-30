@@ -20,6 +20,7 @@ export default function AwardPeek({ list, awards }) {
     const [el, ol, still] = [card.current, list.current, calm()];
     const read = sampler();
     let [row, index, raf, last, pointer] = [null, -1, 0, 0, 0];
+    let [hovered, focused] = [null, null]; // the pointer wins; the focused award comes back when it leaves
     let [x, y, lean] = [0, 0, 0];
     let grid;
 
@@ -30,13 +31,17 @@ export default function AwardPeek({ list, awards }) {
       const box = row.getBoundingClientRect();
       const [w, h] = [el.offsetWidth, el.offsetHeight];
       const toX = clamp((still ? box.left + box.width / 2 : pointer) - w / 2, GAP, Math.max(GAP, document.documentElement.clientWidth - w - GAP));
-      const toY = box.top - h - GAP > TOP ? box.top - h - GAP : box.bottom + GAP;
+      const above = box.top - h - GAP > TOP;
+      const toY = above ? box.top - h - GAP : box.bottom + GAP;
       const fresh = !el.hasAttribute("data-on");
       const was = x;
       x = fresh || still ? toX : damp(x, toX, 11, dt);
-      y = fresh || still ? toY : damp(y, toY, 13, dt);
-      lean = still || fresh ? 0 : damp(lean, clamp((x - was) / Math.max(dt, 0.001) / 140, -7, 7), 9, dt);
-      el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${lean}deg)`;
+      // It may lag behind on the far side of its place, but never slides over the row itself.
+      y = fresh || still ? toY : (above ? Math.min : Math.max)(toY, damp(y, toY, 13, dt));
+      lean = still || fresh ? 0 : damp(lean, clamp((x - was) / Math.max(dt, 0.001) / 300, -3, 3), 9, dt);
+      // Not one `transform`: the pop-in `scale` would then shrink the distance moved as well.
+      el.style.translate = `${x}px ${y}px`;
+      el.style.rotate = `${lean}deg`;
       el.setAttribute("data-on", "");
 
       const { scene } = awards[index];
@@ -66,17 +71,20 @@ export default function AwardPeek({ list, awards }) {
       if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
     };
 
-    const over = (e) => { if (e.pointerType !== "touch") { pointer = e.clientX; show(e.target.closest("li")); } };
-    const move = (e) => { pointer = e.clientX; };
-    const leave = () => show(null);
-    const focus = (e) => {
-      if (!e.target.matches(":focus-visible")) return;
-      const box = e.target.getBoundingClientRect();
-      pointer = box.left + box.width / 2;
-      show(e.target.closest("li"));
+    const update = () => {
+      if (!hovered && focused) {
+        const box = focused.querySelector("a").getBoundingClientRect();
+        pointer = box.left + box.width / 2;
+      }
+      show(hovered ?? focused);
     };
+    const over = (e) => { if (e.pointerType !== "touch") { pointer = e.clientX; hovered = e.target.closest("li"); update(); } };
+    const move = (e) => { if (e.pointerType !== "touch") pointer = e.clientX; };
+    const leave = () => { hovered = null; update(); };
+    const focus = (e) => { focused = e.target.matches(":focus-visible") ? e.target.closest("li") : null; update(); };
+    const blur = () => { focused = null; update(); };
     const resize = () => { grid = null; };
-    const events = { pointerover: over, pointermove: move, pointerleave: leave, focusin: focus, focusout: leave };
+    const events = { pointerover: over, pointermove: move, pointerleave: leave, focusin: focus, focusout: blur };
     Object.entries(events).forEach(([name, f]) => ol.addEventListener(name, f));
     addEventListener("resize", resize);
     return () => {
