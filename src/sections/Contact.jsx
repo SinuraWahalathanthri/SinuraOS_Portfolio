@@ -10,6 +10,9 @@ export default function Contact() {
         <div>
           <InkText id="contact-title">Got an idea, a bug to squash, <span>or a hackathon to win?</span></InkText>
           <a className="email" href={`mailto:${EMAIL}`}>{user}<wbr />@{host}</a>
+          <a className="resume" href={RESUME} download="Sinura-Wahalathanthri-Resume.pdf">
+            <span>Download my résumé <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4 7l4 4 4-4M2.5 14h11" /></svg></span>
+          </a>
         </div>
         <nav aria-label="Footer">
           <div>
