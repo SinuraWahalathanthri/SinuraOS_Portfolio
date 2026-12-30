@@ -10,8 +10,8 @@ export default function Nav() {
         <a href="#awards">Awards</a>
         <a href="#photos">Photos</a>
         <a href="#about">About</a>
-        <a href={RESUME} target="_blank" rel="noreferrer">Résumé</a>
         <a href="#contact">Contact</a>
+        <a className="nav-resume" href={RESUME} target="_blank" rel="noreferrer">Résumé</a>
       </nav>
     </header>
   );

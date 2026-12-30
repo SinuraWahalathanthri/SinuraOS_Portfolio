@@ -2,13 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { roles } from "../content";
 import { fit, print } from "../fx/ascii";
 import { calm, clamp, whileVisible } from "../fx/env";
-import { scenes } from "../fx/scenes";
+import { INKS, RAMP, sampler } from "../fx/scenes";
 import { hash } from "../fx/sky";
 
 // Keep in step with the same query in index.css.
 const LARGE = "(min-width: 1000px) and (min-height: 700px)";
-const RAMP = " .:-=+*o#%@";
-const SHADES = ["#4d4d55", "#7d7d86", "#b4b4bb", "#f5f5f2"];
 const START = Math.min(...roles.map((r) => r.from));
 const now = new Date();
 const NOW = now.getFullYear() + now.getMonth() / 12;
@@ -51,19 +49,9 @@ export default function Experience() {
   useEffect(() => {
     const el = canvas.current;
     const still = calm();
-    const small = document.createElement("canvas");
-    const g = small.getContext("2d", { willReadFrequently: true });
+    const sample = sampler();
     let grid;
-    const read = (role, t) => {
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, grid.cols, grid.rows);
-      // The field is square on screen, though text cells are taller than wide.
-      const side = Math.min(grid.width, grid.height);
-      g.setTransform(side / 100 / grid.cw, 0, 0, side / 100 / grid.ch, (grid.width - side) / 2 / grid.cw, (grid.height - side) / 2 / grid.ch);
-      scenes[roles[role].scene](g, t);
-      const { data } = g.getImageData(0, 0, grid.cols, grid.rows);
-      return (i) => (data[i * 4] / 255) * (data[i * 4 + 3] / 255);
-    };
+    const read = (role, t) => sample(grid, roles[role].scene, t);
     let [from, to, mix] = [0, 0, 1];
     const draw = (dt, t) => {
       if (!grid) return;
@@ -71,7 +59,7 @@ export default function Experience() {
       mix = Math.min(1, mix + dt / 0.75);
       const next = read(to, t);
       const last = mix < 1 ? read(from, t) : null;
-      print(grid, SHADES, (x, y) => {
+      print(grid, INKS, (x, y) => {
         const i = y * grid.cols + x;
         // Cells change over one by one, each passing through a stray character.
         const turn = clamp((mix * 1.25 - hash(x, y)) * 5);
@@ -84,7 +72,6 @@ export default function Experience() {
     if (still) redraw.current = () => draw(0, 3.2);
     const size = new ResizeObserver(() => {
       grid = fit(el, clamp(Math.min(el.clientWidth, el.clientHeight) / 56, 4.5, 9), 1);
-      [small.width, small.height] = [grid.cols, grid.rows];
       redraw.current?.();
     });
     size.observe(el);

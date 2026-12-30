@@ -85,16 +85,17 @@ export const moreWork = [
   { name: "Spice Store", text: "Online shop for a spice-selling business.", stack: "PHP, JavaScript, MySQL" },
 ];
 
+// Pointing at an award shows its photo (at: which part to keep), or where there is none a drawing from src/fx/scenes.js.
 export const awards = [
-  { when: "2026", title: "Global nominee", where: "NASA Space Apps Challenge 2026", text: "With Ceylon Xzora, for EmberCal. Our second year in a row.", href: "https://www.spaceappschallenge.org/2026/find-a-team/ceylon-xzora1/", link: "See the team page" },
-  { when: "May 2026", title: "Second runners-up", where: "CryptX 2.0, University of Sri Jayewardenepura", text: "With Ceylon Xzora, for VentureLink, reworked and pitched after a six-hour build. Our sixth hackathon as a team." },
-  { when: "2026", title: "Second runners-up", where: "Teens in AI Sri Lanka Techathon", text: "For GlucoGuard, a type 2 diabetes risk predictor for teenagers. A two-person team with my sister." },
-  { when: "Dec 2025", title: "Global finalist", where: "NASA Space Apps Challenge 2025", text: "Top 40 worldwide with Ceylon Xzora, the first Sri Lankan team to reach this stage.", href: "https://www.linkedin.com/posts/sinuraw_ceylon-xzora-to-the-global-top-40-finalists-activity-7402186097767878656-ZoLp", link: "Read the post" },
-  { when: "Oct 2025", title: "Global nominee", where: "NASA Space Apps Colombo 2025", text: "Highest-scoring of the five nominated teams, for Weatherly." },
-  { when: "Oct 2025", title: "Champions", where: "Hacktivate ’25, NSBM Green University", text: "Won our very first hackathon with UniLink.", href: "https://www.linkedin.com/posts/sinuraw_excited-to-share-that-our-team-xzora-emerged-activity-7381007496267718656-w72J", link: "Read the post" },
-  { when: "Oct 2025", title: "Champions", where: "Java Institute Hardware Hackathon", text: "A drone landing pod prototype using Arduino, ESP32, NFC and ultrasonic sensors." },
-  { when: "Nov 2024", title: "In the press", where: "The Sunday Times, Sri Lanka", text: "Named with the TECXA team in a feature on mental health apps.", href: "https://www.sundaytimes.lk/241103/education/the-rise-of-mental-health-apps-how-technology-is-changing-the-way-we-approach-well-being-575800.html", link: "Read the article" },
-  { when: "2024", title: "Merit award", where: "NBQSA, health and wellbeing", text: "For Lifeline, with TECXA." },
+  { when: "2026", title: "Global nominee", where: "NASA Space Apps Challenge 2026", photo: "/media/spaceapps26-selfie.webp", at: "70% 50%", text: "With Ceylon Xzora, for EmberCal. Our second year in a row.", href: "https://www.spaceappschallenge.org/2026/find-a-team/ceylon-xzora1/", link: "See the team page" },
+  { when: "May 2026", title: "Second runners-up", where: "CryptX 2.0, University of Sri Jayewardenepura", photo: "/media/cryptx-team.webp", at: "40% 50%", text: "With Ceylon Xzora, for VentureLink, reworked and pitched after a six-hour build. Our sixth hackathon as a team." },
+  { when: "2026", title: "Second runners-up", where: "Teens in AI Sri Lanka Techathon", scene: "drop", text: "For GlucoGuard, a type 2 diabetes risk predictor for teenagers. A two-person team with my sister." },
+  { when: "Dec 2025", title: "Global finalist", where: "NASA Space Apps Challenge 2025", photo: "/media/weatherly.webp", at: "0% 50%", text: "Top 40 worldwide with Ceylon Xzora, the first Sri Lankan team to reach this stage.", href: "https://www.linkedin.com/posts/sinuraw_ceylon-xzora-to-the-global-top-40-finalists-activity-7402186097767878656-ZoLp", link: "Read the post" },
+  { when: "Oct 2025", title: "Global nominee", where: "NASA Space Apps Colombo 2025", photo: "/media/spaceapps25-award.webp", at: "50% 50%", text: "Highest-scoring of the five nominated teams, for Weatherly." },
+  { when: "Oct 2025", title: "Champions", where: "Hacktivate ’25, NSBM Green University", photo: "/media/hacktivate-team.webp", at: "60% 50%", text: "Won our very first hackathon with UniLink.", href: "https://www.linkedin.com/posts/sinuraw_excited-to-share-that-our-team-xzora-emerged-activity-7381007496267718656-w72J", link: "Read the post" },
+  { when: "Oct 2025", title: "Champions", where: "Java Institute Hardware Hackathon", scene: "drone", text: "A drone landing pod prototype using Arduino, ESP32, NFC and ultrasonic sensors." },
+  { when: "Nov 2024", title: "In the press", where: "The Sunday Times, Sri Lanka", scene: "paper", text: "Named with the TECXA team in a feature on mental health apps.", href: "https://www.sundaytimes.lk/241103/education/the-rise-of-mental-health-apps-how-technology-is-changing-the-way-we-approach-well-being-575800.html", link: "Read the article" },
+  { when: "2024", title: "Merit award", where: "NBQSA, health and wellbeing", photo: "/media/nbqsa-award.webp", at: "50% 52%", text: "For Lifeline, with TECXA." },
 ];
 
 /**

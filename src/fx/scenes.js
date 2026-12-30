@@ -1,4 +1,4 @@
-// Small moving drawings on a 100 × 100 field, in white. Experience.jsx turns them into text.
+// Small moving drawings on a 100 × 100 field, in white. Experience.jsx and AwardPeek.jsx turn them into text.
 const TAU = Math.PI * 2;
 const ink = (g, a) => { g.fillStyle = g.strokeStyle = `rgb(255 255 255 / ${a})`; };
 const poly = (g, points) => { g.beginPath(); points.forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); g.fill(); };
@@ -90,4 +90,69 @@ export const scenes = {
     }
     ink(g, 0.4); g.fillRect(34, 80, 20, 3); g.fillRect(34, 86, 12, 3);
   },
+  // A drop of blood, its level rising and falling, for GlucoGuard.
+  drop(g, t) {
+    const shape = () => { g.beginPath(); g.moveTo(50, 5); g.bezierCurveTo(58, 24, 80, 42, 80, 64); g.arc(50, 64, 30, 0, Math.PI); g.bezierCurveTo(20, 42, 42, 24, 50, 5); g.closePath(); };
+    ink(g, 0.08); shape(); g.fill();
+    g.save(); shape(); g.clip();
+    const level = 58 + Math.sin(t * 0.7) * 9;
+    [[0.35, 1.7, 3], [0.62, 2.4, 0]].forEach(([a, speed, up]) => {
+      ink(g, a); g.beginPath(); g.moveTo(15, 100);
+      for (let x = 15; x <= 85; x += 2) g.lineTo(x, level - up + Math.sin(x * 0.13 + t * speed) * 2.6);
+      g.lineTo(85, 100); g.fill();
+    });
+    g.restore();
+    ink(g, 1); g.lineWidth = 2.6; shape(); g.stroke();
+    ink(g, 1); g.fillRect(47, 66, 6, 18); g.fillRect(41, 72, 18, 6);
+  },
+  // A drone lowering a parcel onto its landing pod.
+  drone(g, t) {
+    const k = (t % 6) / 6;
+    const low = k < 0.45 ? k / 0.45 : k < 0.6 ? 1 : Math.max(0, 1 - (k - 0.6) / 0.25);
+    const [x, y] = [50 + Math.sin(t * 1.1) * 1.5, 18 + Math.sin(t * 1.9) * 1.4];
+    const box = 30 + low * 37;
+    ink(g, 0.75); line(g, [[x, y + 5], [x, box]], 1.2);
+    ink(g, 0.95); line(g, [[x - 30, y], [x + 30, y]], 3);
+    g.beginPath(); g.roundRect(x - 11, y - 5, 22, 11, 3); g.fill();
+    [-30, 30].forEach((s) => {
+      ink(g, 0.95); g.fillRect(x + s - 1.6, y - 7, 3.2, 8);
+      ink(g, 0.55); const r = 6 + Math.abs(Math.cos(t * 23 + s)) * 9; g.fillRect(x + s - r, y - 9, r * 2, 2.4);
+    });
+    if (k < 0.6) { ink(g, 0.7); g.fillRect(x - 8, box, 16, 13); ink(g, 0.15); g.fillRect(x - 1.2, box, 2.4, 13); }
+    ink(g, 0.3); g.fillRect(24, 82, 52, 12);
+    ink(g, 1); line(g, [[18, 81], [82, 81]], 2.6); line(g, [[24, 81], [24, 95]], 2); line(g, [[76, 81], [76, 95]], 2);
+    if (t % 0.8 < 0.45) { g.fillRect(28, 86, 4, 4); g.fillRect(68, 86, 4, 4); }
+  },
+  // A front page being printed.
+  paper(g, t) {
+    let left = (t % 8) * 90;
+    ink(g, 0.07); g.fillRect(14, 4, 72, 92);
+    ink(g, 0.85); g.lineWidth = 2; g.strokeRect(14, 4, 72, 92);
+    ink(g, 1); g.fillRect(24, 10, 52, 7);
+    ink(g, 0.5); line(g, [[19, 21.5], [81, 21.5]], 1.2);
+    const rows = [[19, 26, 62, 5, 1], [19, 34, 44, 5, 1], ...[0, 1, 2, 3, 4, 5, 6].map((i) => [19, 44 + i * 6.8, i === 6 ? 18 : 27, 2.6, 0.5]), ...[0, 1, 2].map((i) => [52, 71.2 + i * 6.8, i === 2 ? 16 : 29, 2.6, 0.5])];
+    rows.forEach(([x, y, w, h, a]) => { if (left > 0) { ink(g, a); g.fillRect(x, y, Math.min(w, left), h); } left -= w; });
+    ink(g, 0.32); g.fillRect(52, 44, 29, 22);
+    ink(g, 0.95); g.beginPath(); g.arc(66.5, 52, 4, 0, TAU); g.fill(); g.beginPath(); g.arc(66.5, 66, 8.5, Math.PI, TAU); g.fill();
+  },
 };
+
+export const RAMP = " .:-=+*o#%@";
+export const INKS = ["#4d4d55", "#7d7d86", "#b4b4bb", "#f5f5f2"];
+
+/** Returns `read(grid, scene, t)`, which draws one scene at the size of a grid from ascii.js and gives back the brightness of cell i. */
+export function sampler() {
+  const small = document.createElement("canvas");
+  const g = small.getContext("2d", { willReadFrequently: true });
+  return (grid, scene, t) => {
+    if (small.width !== grid.cols || small.height !== grid.rows) [small.width, small.height] = [grid.cols, grid.rows];
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, grid.cols, grid.rows);
+    // The field is square on screen, though text cells are taller than wide.
+    const side = Math.min(grid.width, grid.height);
+    g.setTransform(side / 100 / grid.cw, 0, 0, side / 100 / grid.ch, (grid.width - side) / 2 / grid.cw, (grid.height - side) / 2 / grid.ch);
+    scenes[scene](g, t);
+    const { data } = g.getImageData(0, 0, grid.cols, grid.rows);
+    return (i) => (data[i * 4] / 255) * (data[i * 4 + 3] / 255);
+  };
+}
