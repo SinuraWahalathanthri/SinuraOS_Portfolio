@@ -1,4 +1,4 @@
-export const EMAIL = "sinurawahalathanthri@gmail.com";
+export const EMAIL = "sinurawahalathanthri11@gmail.com";
 export const RESUME = "/files/resume.pdf";
 
 // Each project gets its own patch of sky: [top, bottom].
