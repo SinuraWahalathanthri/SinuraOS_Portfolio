@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { photos } from "../content";
 import { calm, clamp, smooth } from "../fx/env";
+import { holdPage } from "../fx/still";
 
 const rand = (i, k) => Math.abs(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1;
 // Where each photo floats, as [column, row], leaving the middle free for the words.
@@ -17,7 +18,7 @@ export default function Photos() {
   const title = useRef(null);
   const dialog = useRef(null);
   const tiles = useRef([]);
-  const held = useRef(0); // where the page was when a photo was opened
+  const page = useRef(null);
   const [open, setOpen] = useState(null);
 
   // Scrolling walks down a corridor hung with photos, then the walls let go and
@@ -97,20 +98,10 @@ export default function Photos() {
     };
   }, []);
 
-  // The page stays where it is while a photo is open. Pinching to zoom still works.
+  // The page stays where it is while a photo is open.
   useEffect(() => {
-    const el = dialog.current;
-    const stay = (e) => { if (!e.ctrlKey && !(e.touches?.length > 1)) e.preventDefault(); };
-    // Browsers may not let every event of a fast scroll be cancelled, so also hold the place.
-    const hold = () => { if (el.open && Math.abs(scrollY - held.current) > 1) scrollTo({ top: held.current, behavior: "instant" }); };
-    addEventListener("scroll", hold);
-    el.addEventListener("wheel", stay, { passive: false });
-    el.addEventListener("touchmove", stay, { passive: false });
-    return () => {
-      removeEventListener("scroll", hold);
-      el.removeEventListener("wheel", stay);
-      el.removeEventListener("touchmove", stay);
-    };
+    page.current = holdPage(dialog.current);
+    return () => page.current.stop();
   }, []);
 
   // The chosen photo grows out of its place in the room, and shrinks back to it.
@@ -128,7 +119,7 @@ export default function Photos() {
   const large = () => dialog.current.querySelector("img");
   const show = (i) => morph(tile(i), () => {
     flushSync(() => setOpen(i));
-    held.current = scrollY;
+    page.current.mark();
     dialog.current.showModal();
   }, large);
   const hide = () => morph(large, () => dialog.current.close(), tile(open));

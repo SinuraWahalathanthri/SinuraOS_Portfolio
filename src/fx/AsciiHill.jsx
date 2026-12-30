@@ -1,15 +1,20 @@
 import { useEffect, useRef, useState } from "react";
+import Arcade from "./Arcade";
 import { fit, print } from "./ascii";
+import { autopilot, newGame, readBest, step } from "./drive";
+import { view } from "./drive-view";
 import { calm, clamp, damp, whileVisible } from "./env";
 import { hash, SHADES, sky } from "./sky";
 
 const GRASS = "',;/|\\\"`";
-const LINES = ["HELLO, WORLD", "HAVE AN IDEA?", "LET'S BUILD IT"];
+const HELLO = "HELLO, WORLD";
 
-// An old computer on a hill at night, all in text. It switches on when you
-// arrive; press it to switch it off and on again.
+// An old computer on a hill at night, all in text. It switches on when you arrive
+// and plays Night Drive to itself; press it to take the wheel.
 export default function AsciiHill() {
   const canvas = useRef(null);
+  const button = useRef(null);
+  const arcade = useRef(null);
   const [on, setOn] = useState(false);
   const power = useRef(0);
   const wanted = useRef(false);
@@ -24,6 +29,9 @@ export default function AsciiHill() {
     const still = calm();
     let grid;
     let since = 0;
+    let [demo, best] = [newGame(0, "run", 40), readBest()];
+    const invite = matchMedia("(pointer: coarse)").matches ? "TAP TO PLAY" : "CLICK TO PLAY";
+    if (still) for (let i = 0; i < 200; i++) { if (demo.phase === "over") demo = newGame(0, "run", 40); step(demo, 0.016, autopilot(demo)); }
     const pointer = { x: -999, y: -999 };
     const build = () => { grid = fit(el, clamp(el.clientWidth / 120, 8.5, 13)); redraw.current?.(); };
     const draw = (dt, t) => {
@@ -39,11 +47,11 @@ export default function AsciiHill() {
       const wide = Math.round((tall * 0.86 * ch) / cw);
       const [left, foot] = [Math.round(mid - wide / 2), Math.round(top(mid)) + 1];
       const head = foot - tall;
-      const [sl, sr, st, sb] = [left + Math.round(wide * 0.13), left + Math.round(wide * 0.87), head + Math.round(tall * 0.11), head + Math.round(tall * 0.62)];
+      const [sl, sr, st, sb] = [left + Math.round(wide * 0.08), left + Math.round(wide * 0.92), head + Math.round(tall * 0.08), head + Math.round(tall * 0.7)];
       const [sw, sh] = [sr - sl, sb - st];
       const age = t - since;
-      const line = LINES[Math.floor(Math.max(0, age - 1.6) / 3.4) % LINES.length];
-      const typed = age < 1.6 ? 0 : Math.floor(((age - 1.6) % 3.4) * 14);
+      const typed = age < 1.6 ? 0 : Math.floor((age - 1.6) * 14);
+      const playing = age > 3.4;
       const stars = sky(t, cols, rows);
 
       print(grid, SHADES, (x, y) => {
@@ -59,14 +67,15 @@ export default function AsciiHill() {
               const bar = Math.floor(((x - sl) / sw) * 7);
               return ["@#%*+=-"[bar], [4, 3, 4, 2, 3, 1, 2][bar]];
             }
+            if (playing) return null; // the game is drawn here, below
             const row = Math.round((st + sb) / 2);
-            const from = Math.round((sl + sr) / 2 - line.length / 2);
-            if (y === row && x >= from && x < from + line.length) return x - from < typed ? [line[x - from], 4] : x - from === typed ? ["█", 4] : [" ", 0];
+            const from = Math.round((sl + sr) / 2 - HELLO.length / 2);
+            if (y === row && x >= from && x < from + HELLO.length) return x - from < typed ? [HELLO[x - from], 4] : x - from === typed ? ["█", 4] : [" ", 0];
             return hash(x, y + Math.floor(t * 9)) > 0.93 ? [":", 1] : (y + Math.floor(t * 5)) % 5 ? [" ", 0] : [".", 0];
           }
           const rim = x === sl || x === sr || y === st || y === sb;
           if (rim && x >= sl && x <= sr && y >= st && y <= sb) return ["#", 1];
-          const slot = head + Math.round(tall * 0.78);
+          const slot = head + Math.round(tall * 0.84);
           if (y === slot && x > left + wide * 0.55 && x < left + wide * 0.86) return ["=", 0];
           if (y === slot && x > left + wide * 0.13 && x < left + wide * 0.2) return ["o", p > 0.3 ? 4 : 1];
           const edge = x === left || x === left + wide ? "|" : y === head ? "_" : y === foot ? "=" : null;
@@ -85,6 +94,22 @@ export default function AsciiHill() {
         }
         return stars(x, y, touch);
       });
+      if (!playing || p < 0.6) return;
+
+      // The game plays itself on the screen until someone takes over.
+      if (demo.phase === "over") { demo = newGame(0, "run", 40); best = readBest(); }
+      if (!still) step(demo, dt, autopilot(demo));
+      const { g } = grid;
+      const [bx, by, bw, bh] = [(sl + 1) * cw, (st + 1) * ch, (sw - 1) * cw, (sh - 1) * ch];
+      g.save();
+      g.translate(bx, by);
+      view(demo, g, bw, bh, t, { calm: still });
+      g.fillStyle = "rgb(0 0 0 / 0.2)"; // the lines of an old screen
+      for (let y = 0; y < bh; y += 3) g.fillRect(0, y, bw, 1);
+      g.restore();
+      const say = (text, row, shade) => { g.fillStyle = SHADES[shade]; g.fillText(text, bx + (bw - text.length * cw) / 2, by + row * ch); };
+      if (still || t % 1.4 < 1) say(invite, sh * 0.13, 4);
+      if (best) say(`BEST ${best}`, sh * 0.13 + 1.3, 3);
     };
     // Without motion there is no loop: draw one finished frame per change.
     if (still) redraw.current = () => draw(0, wanted.current ? 7.6 : 4);
@@ -110,7 +135,8 @@ export default function AsciiHill() {
   return (
     <div className="hill">
       <canvas ref={canvas} role="img" aria-label="An old computer on a grassy hill under the stars, drawn in text characters." />
-      <button type="button" aria-pressed={on} onClick={() => setOn((v) => !v)}><span className="sr">Computer power</span></button>
+      <button ref={button} type="button" onClick={() => arcade.current.open(button.current.getBoundingClientRect())}><span className="sr">Play Night Drive, a driving game</span></button>
+      <Arcade ref={arcade} />
     </div>
   );
 }
