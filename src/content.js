@@ -121,7 +121,7 @@ export const timeline = [
   { when: "Late 2026", src: "/media/sinotch.webp", caption: "SiNotch", shape: 1.25, at: "10%" },
 ];
 
-// Photos in the photo room. The first seven also stand on the landing shelf. shape: height ÷ width of the picture.
+// Photos in the photo room. note: an extra line shown when the photo is open. The first seven also stand on the landing shelf. shape: height ÷ width of the picture.
 export const photos = [
   { src: "/media/cryptx-speaking.webp", shape: 0.676, name: "CryptX 2.0 grand finale", when: "4 April 2026", credit: "Photo by Tharindu Lakshan, Horizon Visuals", alt: "Sinura pitching in front of a projected app screen." },
   { src: "/media/cryptx-team.webp", shape: 0.580, name: "CryptX 2.0 awards", when: "23 May 2026", credit: "Photo by Kanchana Dasnayaka, Eventistry by Kanchana", alt: "Ceylon Xzora on stage behind the illuminated CryptX sign." },
@@ -131,13 +131,13 @@ export const photos = [
   { src: "/media/cryptx-lamp.webp", shape: 0.580, name: "CryptX 2.0 awards", when: "23 May 2026", credit: "Photo by Kanchana Dasnayaka, Eventistry by Kanchana", alt: "Lighting a traditional brass oil lamp at the start of the ceremony." },
   { src: "/media/gallery-1.webp", shape: 0.613, name: "Hacktivate ’25", when: "October 2025", alt: "The team as champions at Hacktivate ’25." },
   { src: "/media/spaceapps26-selfie.webp", shape: 0.580, name: "NASA Space Apps Colombo", when: "2026", credit: "Photo by Masida Paboth, SLIIT Faculty of Engineering Media Club", alt: "The team waving from their table of laptops during the hackathon." },
-  { src: "/media/with-friends.webp", shape: 0.750, name: "With friends", alt: "A big group of friends posing together, some making peace signs." },
+  { src: "/media/with-friends.webp", shape: 0.750, name: "Our first EMP lecture", note: "With the original Ceylon Xzora and another team", alt: "The original Ceylon Xzora and another team posing together, some making peace signs." },
   { src: "/media/cryptx-building.webp", shape: 0.676, name: "CryptX 2.0 grand finale", when: "4 April 2026", credit: "Photo by Tharindu Lakshan, Horizon Visuals", alt: "The team in discussion during the build." },
   { src: "/media/nbqsa-award.webp", shape: 1.250, name: "National ICT Awards, NBQSA", when: "October 2024", alt: "Sinura on stage in a brown suit, holding a trophy and certificate." },
-  { src: "/media/tv.webp", shape: 0.611, name: "On television", alt: "Sinura being interviewed on television in a white sweatshirt." },
+  { src: "/media/tv.webp", shape: 0.611, name: "Jeewithartha, Haritha TV", note: "A television interview about what my sister and I have achieved", alt: "Sinura being interviewed on television in a white sweatshirt." },
   { src: "/media/gallery-2.webp", shape: 0.666, name: "NASA Space Apps Colombo", when: "October 2025", credit: "Photo by Magnetar, SEDS Sri Lanka", alt: "Ceylon Xzora receiving their award on stage." },
   { src: "/media/hacktivate-team.webp", shape: 0.560, name: "Hacktivate ’25", when: "October 2025", credit: "Photo by Dilina Chamika, Magic Hour Photography", alt: "The team making hearts with their hands beside the champions’ cheque." },
-  { src: "/media/kandyan-dress.webp", shape: 1.333, name: "In traditional dress", alt: "Sinura in maroon velvet Kandyan dress beneath a bo tree, between yellow umbrellas." },
+  { src: "/media/kandyan-dress.webp", shape: 1.333, name: "Gangaramaya Navam Maha Perahera", when: "2026", note: "Dressed as a Nilame", alt: "Sinura dressed as a Nilame in maroon velvet, beneath a bo tree between yellow umbrellas." },
   { src: "/media/cryptx-demo.webp", shape: 0.676, name: "CryptX 2.0 grand finale", when: "4 April 2026", credit: "Photo by Tharindu Lakshan, Horizon Visuals", alt: "A teammate demonstrating the product while the others look on." },
   { src: "/media/spaceapps26-focus.webp", shape: 0.570, name: "NASA Space Apps Colombo", when: "2026", credit: "Photo by Vimuth Kapurubandara, SLIIT Faculty of Engineering Media Club", alt: "Sinura and a teammate deep in thought behind their laptops." },
   { src: "/media/infotel-vr.webp", shape: 1.250, name: "INFOTEL exhibition, BMICH", when: "November 2023", alt: "Sinura trying a virtual reality headset." },
@@ -146,7 +146,7 @@ export const photos = [
   { src: "/media/spaceapps25-award.webp", shape: 0.590, name: "NASA Space Apps Colombo", when: "October 2025", credit: "Photo by Magnetar, SEDS Sri Lanka", alt: "The team holding their award plaque in front of the stage." },
   { src: "/media/gallery-4.webp", shape: 0.666, name: "NASA Space Apps Colombo", when: "October 2025", alt: "Presenting at NASA Space Apps Colombo." },
   { src: "/media/robotics-lecture.webp", shape: 0.751, name: "Robotics lecture, Java Institute", when: "July 2023", alt: "A robotics class around a table of laptops and parts." },
-  { src: "/media/meeting.webp", shape: 0.695, name: "A selfie to remember", alt: "Three people smiling for a selfie in a hotel function room." },
+  { src: "/media/meeting.webp", shape: 0.695, name: "With Dr. Terence W. Cavanaugh", note: "At a conference at the Hilton, organised by PathFinders and the US Embassy", alt: "A selfie with Dr. Terence W. Cavanaugh in a hotel function room." },
   { src: "/media/gallery-7.webp", shape: 0.549, name: "National ICT Awards, NBQSA", when: "2024", alt: "At the National ICT Awards." },
   { src: "/media/hacktivate-win.webp", shape: 0.560, name: "Hacktivate ’25", when: "October 2025", credit: "Photo by Dilina Chamika, Magic Hour Photography", alt: "The team on their feet as the audience applauds." },
   { src: "/media/infotel-robot.webp", shape: 1.250, name: "INFOTEL exhibition, BMICH", when: "November 2023", alt: "Sinura and friends posing with a white service robot." },

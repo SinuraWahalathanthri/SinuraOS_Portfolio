@@ -139,7 +139,7 @@ export default function Photos() {
       <dialog ref={dialog} className="viewer" aria-label="Photo" data-lenis-prevent onKeyDown={keys} onCancel={(e) => { e.preventDefault(); hide(); }}>
         <img src={shown.src} alt={shown.alt} onClick={hide} />
         <div className="viewer-bar">
-          <p><strong>{shown.name}</strong><span>{[shown.when, shown.credit].filter(Boolean).join(". ")}</span></p>
+          <p><strong>{shown.name}</strong><span>{[shown.when, shown.note, shown.credit].filter(Boolean).join(". ")}</span></p>
           <div>
             <button type="button" onClick={() => step(-1)}>Previous</button>
             <button type="button" onClick={() => step(1)}>Next</button>
