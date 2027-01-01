@@ -179,7 +179,8 @@ strong { font-weight: 600; }
 .award-text p { color: var(--dim); }
 .awards li > * { transition: opacity 0.25s; }
 .awards[data-peek] li:not([data-on]) > * { opacity: 0.35; }
-.peek { position: fixed; z-index: 5; left: 0; top: 0; width: clamp(18rem, 25vw, 26rem); aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: #111113; box-shadow: 0 0 0 1px var(--line), 0 1.5rem 3rem rgb(0 0 0 / 0.55); pointer-events: none; opacity: 0; scale: 0.92; transition: opacity 0.16s, scale 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.awards-box { position: relative; }
+.peek { position: absolute; z-index: 5; left: 0; top: 0; width: clamp(18rem, 25vw, 26rem); aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: #111113; box-shadow: 0 0 0 1px var(--line), 0 1.5rem 3rem rgb(0 0 0 / 0.55); pointer-events: none; opacity: 0; scale: 0.92; transition: opacity 0.16s, scale 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
 .peek[data-on] { opacity: 1; scale: 1; }
 .peek > * { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.22s; }
 .peek > [data-on] { opacity: 1; }

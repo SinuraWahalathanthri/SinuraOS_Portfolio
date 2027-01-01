@@ -29,10 +29,11 @@ export default function AwardPeek({ list, awards }) {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const box = row.getBoundingClientRect();
+      const base = ol.parentElement.getBoundingClientRect(); // the card lives in the list's box, so it scrolls with the rows
       const [w, h] = [el.offsetWidth, el.offsetHeight];
-      const toX = clamp((still ? box.left + box.width / 2 : pointer) - w / 2, GAP, Math.max(GAP, document.documentElement.clientWidth - w - GAP));
+      const toX = clamp((still ? box.left + box.width / 2 : pointer) - w / 2, GAP, Math.max(GAP, document.documentElement.clientWidth - w - GAP)) - base.left;
       const above = box.top - h - GAP > TOP;
-      const toY = above ? box.top - h - GAP : box.bottom + GAP;
+      const toY = (above ? box.top - h - GAP : box.bottom + GAP) - base.top;
       const fresh = !el.hasAttribute("data-on");
       const was = x;
       x = fresh || still ? toX : damp(x, toX, 11, dt);
