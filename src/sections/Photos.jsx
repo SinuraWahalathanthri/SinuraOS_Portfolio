@@ -139,7 +139,7 @@ export default function Photos() {
           {photos.map((p, i) => (
             <li key={p.src} ref={(el) => { tiles.current[i] = el; }} style={{ "--shape": p.shape ?? 0.67, "--size": Math.min(1, Math.sqrt(0.67 / (p.shape ?? 0.67))) }}>
               <button type="button" onClick={() => show(i)} aria-label={`Open photo: ${p.alt}`}>
-                <img src={p.src} alt="" loading="lazy" style={{ objectPosition: `${p.at ?? "50%"} 0` }} />
+                <img src={p.src} alt={p.alt} loading="lazy" style={{ objectPosition: `${p.at ?? "50%"} 0` }} />
               </button>
             </li>
           ))}

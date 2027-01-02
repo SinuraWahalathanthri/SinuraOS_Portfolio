@@ -24,7 +24,7 @@ function Picture({ project, index }) {
   }, [project, index]);
   return (
     <a className="frame" ref={frame} href={project.href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-      <img ref={img} src={project.image} alt="" style={{ objectPosition: `${(project.anchor ?? 0.5) * 100}% 0` }} />
+      <img ref={img} src={project.image} alt={`${project.name} by Sinura Wahalathanthri`} style={{ objectPosition: `${(project.anchor ?? 0.5) * 100}% 0` }} />
       <canvas ref={out} />
     </a>
   );

@@ -181,5 +181,4 @@ export const socials = [
   { name: "GitHub", href: "https://github.com/SinuraWahalathanthri" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/sinuraw/" },
   { name: "X", href: "https://x.com/Sinura_SW" },
-  { name: "Website", href: "https://sinurawahalathanthri.com/" },
 ];
