@@ -2,16 +2,46 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "sinuraos.vercel.app"
+        }
+      ],
+      "destination": "https://www.sinura.dev/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "sinuraos.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "sinuraos.vercel.app"
+        }
+      ],
       "destination": "https://www.sinura.dev/:path*",
       "permanent": true
     }
   ],
   "headers": [
     {
+      "source": "/sinura.vcf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/vcard; charset=utf-8"
+        }
+      ]
+    },
+    {
       "source": "/files/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }

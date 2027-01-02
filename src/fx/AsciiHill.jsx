@@ -4,9 +4,8 @@ import { fit, print } from "./ascii";
 import { autopilot, newGame, readBest, step } from "./drive";
 import { view } from "./drive-view";
 import { calm, clamp, damp, whileVisible } from "./env";
-import { hash, SHADES, sky } from "./sky";
+import { blade, grass, hash, SHADES, sky } from "./sky";
 
-const GRASS = "',;/|\\\"`";
 const HELLO = "HELLO, WORLD";
 
 // An old computer on a hill at night, all in text. It switches on when you arrive
@@ -83,15 +82,10 @@ export default function AsciiHill() {
           return edge ? [edge, 3] : [":", lit];
         }
         const ground = top(x);
-        const blade = hash(x, 3) * 1.7 + Math.sin(t * 1.3 + x * 0.16) * 0.5;
         // Light from the screen, and from the pointer, falls on whatever is near.
         const glow = p * clamp(1 - Math.hypot((x - mid) * cw, (y - foot) * ch) / (wide * cw * 1.15));
         const touch = clamp(1 - Math.hypot(x * cw - pointer.x, y * ch - pointer.y) / 130);
-        if (y > ground - blade) {
-          const depth = (y - ground) / (rows - ground);
-          const sway = Math.floor(hash(x, y) * 8 + Math.sin(t * 1.3 + x * 0.16 + y * 0.3) * 1.2 + 8) % 8;
-          return [GRASS[sway], clamp(Math.round(1.6 - depth * 1.8 + hash(x + 9, y) * 1.2 + glow * 2.4 + touch * 2), 0, 4)];
-        }
+        if (y > ground - blade(x, t)) return grass(x, y, t, (y - ground) / (rows - ground), glow * 2.4 + touch * 2);
         return stars(x, y, touch);
       });
       if (!playing || p < 0.6) return;
