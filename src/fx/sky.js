@@ -16,3 +16,12 @@ export function sky(t, cols, rows) {
     return [star > 0.9965 ? "+" : ".", clamp(Math.round(1.6 + twinkle * 1.2 + touch * 2.4), 0, 4)];
   };
 }
+
+const GRASS = "',;/|\\\"`";
+/** How far the grass in column x stands above the ground, in cells. */
+export const blade = (x, t) => hash(x, 3) * 1.7 + Math.sin(t * 1.3 + x * 0.16) * 0.5;
+/** One cell of swaying grass. depth: 0 at the surface, 1 at the bottom. light: shades to add. */
+export const grass = (x, y, t, depth, light) => {
+  const sway = Math.floor(hash(x, y) * 8 + Math.sin(t * 1.3 + x * 0.16 + y * 0.3) * 1.2 + 8) % 8;
+  return [GRASS[sway], clamp(Math.round(1.6 - depth * 1.8 + hash(x + 9, y) * 1.2 + light), 0, 4)];
+};

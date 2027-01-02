@@ -1,4 +1,7 @@
+export const NAME = "Sinura Wahalathanthri";
 export const EMAIL = "sinurawahalathanthri11@gmail.com";
+export const PHONE = "+94 76 613 3230";
+export const INSTAGRAM = "https://www.instagram.com/sinura.codes/";
 export const RESUME = "/files/resume.pdf";
 export const AGE = 15; // Shown in the intro. Update it on your birthday.
 
@@ -156,7 +159,7 @@ export const photos = [
 ];
 
 export const education = {
-  degree: "BSc Software Engineering, final year",
+  degree: "BSc (Hons) Software Engineering, final year",
   school: "Birmingham City University",
   partner: "with Java Institute for Advanced Technology",
 };

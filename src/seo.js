@@ -1,8 +1,7 @@
-import { awards, education, photos, socials } from "./content";
+import { awards, education, INSTAGRAM, NAME, photos, socials } from "./content";
 
 // What search engines read. sinura.dev redirects to www, so www is the address to give them.
 export const SITE = "https://www.sinura.dev/";
-const NAME = "Sinura Wahalathanthri";
 const abs = (path) => new URL(path, SITE).href;
 const person = `${SITE}#sinura`;
 const website = `${SITE}#website`;
@@ -29,7 +28,7 @@ const graph = [
     ],
     award: awards.filter((a) => a.title !== "In the press").map((a) => `${a.title}, ${a.where}`),
     knowsAbout: ["Software engineering", "React", "React Native", "TypeScript", "Java", "Python", "UI design"],
-    sameAs: [...socials.map((s) => s.href), "https://www.instagram.com/sinura.codes/"],
+    sameAs: [...socials.map((s) => s.href), INSTAGRAM],
   },
 ];
 
