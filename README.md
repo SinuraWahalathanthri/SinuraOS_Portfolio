@@ -37,7 +37,7 @@ Visitors who prefer reduced motion get the same content standing still, with the
 
 ## Credits
 
-Layout and motion ideas come from templates on [motionsites.ai](https://motionsites.ai): folio-books-hero, vante-ribbon-hero, year-recap, photo-room, sticker-type, ascii-studio, ink-portfolio and offline-footer. All code and artwork here is original. Event photographers are credited when you open a photo.
+Layout and motion ideas come from templates on [motionsites.ai](https://motionsites.ai) folio-books-hero, vante-ribbon-hero, year-recap, photo-room, sticker-type, ascii-studio, ink-portfolio and offline-footer. All code and artwork here is original. Event photographers are credited when you open a photo.
 
 ## The old design
 
