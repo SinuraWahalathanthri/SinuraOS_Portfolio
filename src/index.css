@@ -16,6 +16,9 @@
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { overflow-x: clip; }
+/* The page arrives written out. It waits for the script to set the stage, or 3s if that never comes. */
+.js #root { animation: wait 0s 3s both; }
+@keyframes wait { from { visibility: hidden; } to { visibility: visible; } }
 ul, ol { list-style: none; }
 img { display: block; width: 100%; object-fit: cover; }
 button { font: inherit; color: inherit; background: none; border: 0; }

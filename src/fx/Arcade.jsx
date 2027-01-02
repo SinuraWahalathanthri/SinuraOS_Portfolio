@@ -21,7 +21,7 @@ export default function Arcade({ ref }) {
   const pads = useRef(null);
   const api = useRef(null);
   const [news, setNews] = useState("");
-  const [muted, setMuted] = useState(readMuted);
+  const [muted, setMuted] = useState(false); // the saved choice is read when the game opens
 
   useEffect(() => {
     const [box, area, el, text] = [dialog.current, stage.current, canvas.current, words.current];
@@ -117,6 +117,7 @@ export default function Arcade({ ref }) {
         area.focus({ preventScroll: true });
         build();
         setNews("");
+        setMuted(quiet);
         if (!calm()) box.animate(from(at), { duration: 480, easing: "cubic-bezier(0.2, 0.9, 0.25, 1)" });
       },
       close() {
