@@ -27,6 +27,8 @@
     <meta name="twitter:creator" content="@Sinura_SW" />
     <!--json-ld-->
     <script>document.documentElement.classList.add("js")</script>
+    <!-- Without scripts nothing scrolls or fades in, so every role and skill is laid out at once. -->
+    <noscript><style>.skills li, .experience li { opacity: 1 !important; } .experience li { grid-area: auto !important; transform: none !important; } .experience ol { gap: 2rem; } .about-track, .about, .experience-track, .experience { position: static !important; height: auto !important; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>
